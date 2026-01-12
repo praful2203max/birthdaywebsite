@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .floating {
+      animation: float 3s ease-in-out infinite;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Gradient background */
+    body {
+      background: linear-gradient(135deg, #fbc2eb, #a6c1ee, #f8d7ff);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center font-inter relative overflow-hidden">
+
+  <!-- Floating Hero Card -->
+  <div class="floating glass p-8 max-w-md text-center shadow-xl">
+    <h1 class="text-4xl md:text-5xl font-playfair text-rose-100">Happy Birthday, <span class="text-pink-200">[Her Name]</span> ❤️</h1>
+    <p class="mt-4 text-gray-100">Wishing you a magical day filled with love and laughter!</p>
+    <button id="confettiBtn" class="mt-6 px-6 py-2 bg-pink-300 rounded-full hover:bg-pink-400 transition">Open My Heart</button>
+  </div>
+
+  <!-- Polaroid Gallery Placeholder -->
+  <div class="mt-12 flex flex-wrap justify-center gap-6">
+    <div class="floating glass p-4 w-40 h-48 transform hover:-translate-y-2 hover:rotate-3 transition cursor-pointer">
+      <img src="https://via.placeholder.com/150" alt="Memory 1" class="w-full h-32 object-cover rounded-md">
+      <p class="text-center mt-2 text-gray-100 font-semibold">Memory 1</p>
+    </div>
+    <div class="floating glass p-4 w-40 h-48 transform hover:-translate-y-2 hover:-rotate-3 transition cursor-pointer">
+      <img src="https://via.placeholder.com/150" alt="Memory 2" class="w-full h-32 object-cover rounded-md">
+      <p class="text-center mt-2 text-gray-100 font-semibold">Memory 2</p>
+    </div>
+    <!-- Add more polaroids as needed -->
+  </div>
+
+  <!-- Floating Music Player Placeholder -->
+  <div class="floating glass fixed bottom-6 right-6 p-4 flex items-center gap-4 shadow-lg">
+    <button id="playBtn" class="bg-pink-200 p-2 rounded-full hover:bg-pink-300 transition">▶️</button>
+    <p class="text-gray-100">Romantic Track</p>
+  </div>
+
+  <!-- Confetti Script -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    const confettiBtn = document.getElementById('confettiBtn');
+    confettiBtn.addEventListener('click', () => {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#fcd5ce','#f9c6c9','#f7a1a1','#ffd1dc']
+      });
+    });
+
+    // Optional: Music play/pause
+    const playBtn = document.getElementById('playBtn');
+    const audio = new Audio('https://www.bensound.com/bensound-music/bensound-romantic.mp3');
+    let playing = false;
+    playBtn.addEventListener('click', () => {
+      if (!playing) { audio.play(); playing = true; playBtn.textContent = '⏸️'; }
+      else { audio.pause(); playing = false; playBtn.textContent = '▶️'; }
+    });
+  </script>
+</body>
+</html>
